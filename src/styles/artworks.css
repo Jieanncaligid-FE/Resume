@@ -1,0 +1,308 @@
+@keyframes fadeIn { 
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Main Page */
+.artwork-page {
+  background: linear-gradient(135deg, #e6f0ff 0%, #d8e7ff 100%);
+  color: #1a3d7c;
+  min-height: 100vh;
+  padding: 30px 4vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.artwork-page header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeIn 1s ease;
+}
+
+.artwork-page header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: 1px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #15326a;
+}
+
+.artwork-page header p {
+  font-size: clamp(0.9rem, 2.3vw, 1.2rem);
+  color: #0d2247;
+  opacity: 0.85;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+/* Gallery Grid */
+.artwork-page .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(15px, 2vw, 30px);
+  width: 100%;
+  max-width: 1300px;
+  animation: fadeInUp 1s ease;
+}
+
+/* Artwork Card */
+.artwork-page .artwork-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(26, 61, 124, 0.15);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  cursor: pointer;
+  border: 1px solid rgba(26, 61, 124, 0.1);
+  position: relative;
+}
+
+.artwork-page .artwork-card:focus {
+  outline: 3px solid #3a8ef6;
+  outline-offset: 3px;
+}
+
+.artwork-page .artwork-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transition: 0.7s;
+  z-index: 2;
+}
+
+.artwork-page .artwork-card:hover::before {
+  left: 100%;
+}
+
+.artwork-page .artwork-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(26, 61, 124, 0.25);
+}
+
+.artwork-page .artwork-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Back Button */
+.artwork-page .back-link {
+  margin-bottom: 30px;
+  padding: 10px 22px;
+  font-size: clamp(0.9rem, 2.3vw, 1rem);
+  background-color: #3a8ef6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(58, 142, 246, 0.6);
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-decoration: none;
+}
+
+.artwork-page .back-link:hover {
+  background-color: #1e6cd1;
+  transform: translateY(-2px);
+}
+
+/* --- Responsive Tweaks --- */
+@media (max-width: 768px) {
+  .artwork-page {
+    padding: 25px 4vw;
+  }
+
+  .artwork-page .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+  }
+
+  .artwork-page .artwork-card img {
+    height: 240px;
+  }
+}
+
+@media (max-width: 600px) {
+  .artwork-page {
+    padding: 20px 4vw;
+  }
+
+  .artwork-page header {
+    margin-bottom: 30px;
+  }
+
+  .artwork-page .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+  }
+
+  .artwork-page .artwork-card img {
+    height: 220px;
+  }
+
+  .artwork-page .back-link {
+    padding: 9px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .artwork-page {
+    padding: 20px 4vw;
+  }
+
+  .artwork-page .artwork-card img {
+    height: 200px;
+  }
+
+  .artwork-page header {
+    margin-bottom: 25px;
+  }
+
+  .artwork-page .gallery {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+  }
+
+  .artwork-page .back-link {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+  }
+}
+
+/* ==============================
+   MODAL STYLES
+============================== */
+.artwork-page .modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.artwork-page .modal.show {
+  display: flex;
+}
+
+.artwork-page .modal-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: 12px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+  background: transparent;
+  padding: 20px;
+  animation: fadeInUp 0.4s ease;
+}
+
+.artwork-page .modal-content img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(90vh - 40px);
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.artwork-page .modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 3rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  cursor: pointer;
+  padding: 8px 16px;
+  line-height: 1;
+  user-select: none;
+  transition: all 0.3s ease;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2001;
+  font-weight: 300;
+}
+
+.artwork-page .modal-close:hover,
+.artwork-page .modal-close:focus {
+  background: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  outline: none;
+  transform: scale(1.1);
+}
+
+/* Modal responsive styles */
+@media (max-width: 768px) {
+  .artwork-page .modal-content {
+    max-width: 95vw;
+    max-height: 95vh;
+    padding: 15px;
+  }
+
+  .artwork-page .modal-content img {
+    max-height: calc(95vh - 30px);
+  }
+
+  .artwork-page .modal-close {
+    top: 5px;
+    right: 5px;
+    font-size: 2.5rem;
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .artwork-page .modal-content {
+    max-width: 98vw;
+    max-height: 98vh;
+    padding: 10px;
+  }
+
+  .artwork-page .modal-content img {
+    max-height: calc(98vh - 20px);
+    border-radius: 6px;
+  }
+
+  .artwork-page .modal-close {
+    top: 5px;
+    right: 5px;
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+    padding: 5px 10px;
+  }
+} 

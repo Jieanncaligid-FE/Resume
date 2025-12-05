@@ -1,0 +1,198 @@
+/* ==============================
+   NAVBAR GLOBAL STYLES
+============================== */
+.navbar {
+  width: 100%;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+}
+
+.navbar--scrolled {
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    0 1px 0 rgba(0, 0, 0, 0.02);
+}
+
+.navbar .logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1d2d50;
+  cursor: pointer;
+}
+
+.navbar .logo span {
+  color: #07689f;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar ul li {
+  position: relative;
+}
+
+.navbar ul li a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  color: #1d2d50;
+  padding-bottom: 4px;
+  transition: 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: #07689f;
+}
+
+/* ==============================
+   ACTIVE PAGE INDICATOR
+============================== */
+.navbar ul li a.active {
+  color: #07689f;
+}
+
+.navbar ul li a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #07689f;
+  border-radius: 2px;
+}
+
+/* ==============================
+   MOBILE MENU TOGGLE BUTTON
+============================== */
+.mobile-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #1d2d50;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 1001;
+  transition: color 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+  color: #07689f;
+}
+
+.mobile-menu-toggle:focus {
+  outline: 2px solid #07689f;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ==============================
+   MOBILE MENU OVERLAY
+============================== */
+.mobile-menu-overlay {
+  display: none;
+}
+
+/* ==============================
+   RESPONSIVE NAVBAR
+============================== */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 16px 40px;
+  }
+
+  .navbar ul {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .navbar ul {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #ffffff;
+    flex-direction: column;
+    gap: 0;
+    padding: 80px 30px 30px;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+    overflow-y: auto;
+  }
+
+  .navbar ul.mobile-open {
+    right: 0;
+  }
+
+  .navbar ul li {
+    width: 100%;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .navbar ul li a {
+    display: block;
+    padding: 18px 0;
+    font-size: 18px;
+    width: 100%;
+    color: #1d2d50 !important;
+  }
+
+  .navbar ul li a.active {
+    color: #07689f !important;
+  }
+
+  .navbar ul li a.active::after {
+    display: none;
+  }
+
+  .mobile-menu-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .navbar ul.mobile-open ~ .mobile-menu-overlay {
+    opacity: 1;
+    pointer-events: all;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .navbar ul {
+    width: 260px;
+    padding: 70px 20px 20px;
+  }
+}
